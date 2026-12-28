@@ -74,7 +74,7 @@ The robot behaves like an inverted pendulum. It uses data from the **IMU sensor*
 
 ## 🚧 Challenges and Precautions
 - **PID Tuning**: Fine-tuning PID values is tricky as each robot is different. It's important not to simply copy values from others.
-- **Capacitor**: A capacitor is added in parallel with the **A4988 motor driver** to prevent the driver from overheating.
+- **Capacitor**: A capacitor is placed across the **A4988 motor driver's** motor supply pins (VMOT and GND). It absorbs the voltage spike that occurs when the motor supply is connected, which could otherwise exceed the driver's 35 V limit and destroy it. Pololu recommends an electrolytic capacitor of at least 47 µF.
 - **Communication Issues**: We experienced no signal issues in the EZ GUI Groundstation app due to the app’s internal problems, not hardware.
 - **Baud Rate**: We changed the baud rate to **115200** for improved communication.
 - **Diode**: A diode was added for **reverse current protection**.
